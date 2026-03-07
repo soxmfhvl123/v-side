@@ -1,68 +1,83 @@
-// V-SIDE Track Data based on local images
-// We'll extract titles and artists from the filenames
+// V-SIDE Track Data mapped to local MP3s
 const tracks = [
-    { filename: "-30 for 30--SZA and Kendrick Lamar.png", ytId: "OSYMcQNxfSI", hoverImg: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/50/fa/17/50fa1760-8a36-5cef-93bf-aab5b5257b18/196871766913.jpg/600x600bb.jpg" },
-    { filename: "-A Bar Song (Tipsy)--Shaboozey.png", ytId: "t7bQwwqW-Hc", hoverImg: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/76/88/da/7688da1f-220a-c26f-ec35-dd3bbd3091bd/197342663274_cover.jpg/600x600bb.jpg" },
-    { filename: "-APT.--Rosé and Bruno Mars.png", ytId: "ekr2nIex040", hoverImg: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2d/1a/7d/2d1a7d91-587e-0ceb-d434-327bd66d9e86/075679628312.jpg/600x600bb.jpg" },
-    { filename: "-BMF--SZA.png", ytId: "8zV8aBRb8V8", hoverImg: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/50/fa/17/50fa1760-8a36-5cef-93bf-aab5b5257b18/196871766913.jpg/600x600bb.jpg" },
-    { filename: "-Bed Chem--Sabrina Carpenter.png", ytId: "x8VkB8ap_FQ", hoverImg: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f6/15/d0/f615d0ab-e0c4-575d-907e-1cc084642357/24UMGIM61704.rgb.jpg/600x600bb.jpg" },
-    { filename: "-Birds of a Feather--Billie Eilish.png", ytId: "d5gf9dXbPi0", hoverImg: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/92/9f/69/929f69f1-9977-3a44-d674-11f70c852d1b/24UMGIM36186.rgb.jpg/600x600bb.jpg" },
-    { filename: "-DTMF--Bad Bunny.png", ytId: "PGe4PUAaFBY", hoverImg: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/90/5e/7e/905e7ed5-a8fa-a8f3-cd06-0028fdf3afaa/199066342442.jpg/600x600bb.jpg" },
-    { filename: "-Denial Is a River--Doechii.png", ytId: "EQ4HuIl_w94", hoverImg: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5f/a3/e8/5fa3e8b9-9065-47af-63e1-f213d3074580/24UMGIM88644.rgb.jpg/600x600bb.jpg" },
-    { filename: "-Die with a Smile--Lady Gaga and Bruno Mars.png", ytId: "kPa7bsKwL-c", hoverImg: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/11/ae/f2/11aef294-f57c-bab9-c9fc-529162984e62/24UMGIM85348.rgb.jpg/600x600bb.jpg" },
-    { filename: "-Eoo--Bad Bunny.png", ytId: "rltG2qA_RnA", hoverImg: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/77/32/74/7732746d-25e5-baae-b921-bad4a07d87b1/19UMGIM55524.rgb.jpg/600x600bb.jpg" },
-    { filename: "-Espresso--Sabrina Carpenter.png", ytId: "eVli-tstM5E", hoverImg: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/57/e8/7b/57e87ba0-5057-9bb9-c247-ce7dbe426e89/24UMGIM55213.rgb.jpg/600x600bb.jpg" },
-    { filename: "-Golden--Huntrix- Ejae, Audrey Nuna and Rei Ami.png", ytId: "yebNIHKAC4A", hoverImg: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e1/15/42/e1154273-8ecd-5702-e6e6-597f28001681/25UMGIM82363.rgb.jpg/600x600bb.jpg" },
-    { filename: "-Hard Fought Hallelujah--Brandon Lake and Jelly Roll.png", ytId: "KcIMnHf3HyM", hoverImg: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/83/c4/40/83c440d3-094f-14cd-37a7-f5ae45ca9a57/196872845884.jpg/600x600bb.jpg" },
-    { filename: "-I'm Gonna Love You--Cody Johnson and Carrie Underwood.png", ytId: "KZcfLVkaWiM", hoverImg: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/98/88/4b/98884ba1-fe25-76b8-211f-ebfb3d000fd5/093624838982.jpg/600x600bb.jpg" },
-    { filename: "-Lose Control--Teddy Swims.png", ytId: "GZ3zL7kT6_c", hoverImg: "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/36/19/66/36196640-1561-dc5e-c6bc-1e5f4befa583/093624856771.jpg/600x600bb.jpg" },
-    { filename: "-Luther--Kendrick Lamar and SZA .png", ytId: "l0wJqJT3gh8", hoverImg: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/50/c2/cc/50c2cc95-3658-9417-0d4b-831abde44ba1/24UM1IM28978.rgb.jpg/600x600bb.jpg" },
-    { filename: "-Manchild--Sabrina Carpenter.png", ytId: "GTLdJ-CM7TQ", hoverImg: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ae/c6/58/aec6589c-f5cf-0d81-2727-bc8775e34049/25UMGIM76990.rgb.jpg/600x600bb.jpg" },
-    { filename: "-Mutt--Leon Thomas.png", ytId: "f8X8v8F4qPI", hoverImg: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/72/6c/08/726c080d-d43e-8f7d-82bd-8b7b36d3d449/25UMGIM40985.rgb.jpg/600x600bb.jpg" },
-    { filename: "-Nokia--Drake.png", ytId: "YAaIgrWtRYk", hoverImg: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/23/7c/a2/237ca270-9926-4b78-be81-410b6fc85f47/50291.jpg/600x600bb.jpg" },
-    { filename: "-Not Like Us--Kendrick Lamar.png", ytId: "T6eK-2OQtew", hoverImg: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/31/3a/3f/313a3fbc-bb8f-80c7-b5a2-e226869a38cd/24UMGIM51924.rgb.jpg/600x600bb.jpg" },
-    { filename: "-Ordinary--Alex Warren.png", ytId: "pceyEOt3zC0", hoverImg: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/46/78/fb/4678fb84-d19e-f11b-93ff-4dc17660bff8/075679619075.jpg/600x600bb.jpg" },
-    { filename: "-Please Please Please--Sabrina Carpenter.png", ytId: "Pz4L3HML6l8", hoverImg: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c9/a3/e9/c9a3e987-3952-a6ac-7975-680f2033e660/25UMGIM10586.rgb.jpg/600x600bb.jpg" },
-    { filename: "-Somebody Loves Me--PartyNextDoor.png", ytId: "ZYouVfCThXU", hoverImg: "https://is1-ssl.mzstatic.com/image/thumb/Music/da/e8/56/mzi.ptvoczcg.jpg/600x600bb.jpg" },
-    { filename: "-Sports Car--Tate McRae.png", ytId: "s8kf-2_hSGk", hoverImg: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/51/8a/29/518a29f3-5915-662a-d861-663e6d0fbfe4/196872648911.jpg/600x600bb.jpg" },
-    { filename: "-Squabble Up--Kendrick Lamar.png", ytId: "4_-ZYEnYKgo", hoverImg: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c4/ce/e1/c4cee119-5ceb-edba-2029-1355b3b6157a/d7848379-92e6-44cc-9982-3c56e806922d.jpg/600x600bb.jpg" },
-    { filename: "-Stargazing--Myles Smith.png", ytId: "slKG0VL9Bis", hoverImg: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/bf/c3/a5/bfc3a56d-a51b-69cb-cdfc-26ee63631cb8/196872051872.jpg/600x600bb.jpg" },
-    { filename: "-TV Off--Kendrick Lamar featuring Lefty Gunplay.png", ytId: "8_e4lHJaBvg", hoverImg: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/54/28/14/54281424-eece-0935-299d-fdd2ab403f92/24UM1IM28978.rgb.jpg/600x600bb.jpg" },
-    { filename: "-Timeless--The Weeknd and Playboi Carti.png", ytId: "16jA-6hiSUo", hoverImg: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2d/dd/f7/2dddf721-a46d-439d-65df-b7ec60d9de7b/25UMGIM63126.rgb.jpg/600x600bb.jpg" },
-    { filename: "-What I Want--Morgan Wallen featuring Tate McRae.png", ytId: "hNrwlzBeFN8", hoverImg: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1e/ef/26/1eef2600-29f4-5423-3052-26874afd2947/25UMGIM46050.rgb.jpg/600x600bb.jpg" },
-    { filename: "-What It Sounds Like--Huntrix- Ejae, Audrey Nuna and Rei Ami.png", ytId: "LK0jCxxgcno", hoverImg: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e1/15/42/e1154273-8ecd-5702-e6e6-597f28001681/25UMGIM82363.rgb.jpg/600x600bb.jpg" },
-    { filename: "-Wildflower--Billie Eilish.png", ytId: "l08Zw-RY__Q", hoverImg: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/92/9f/69/929f69f1-9977-3a44-d674-11f70c852d1b/24UMGIM36186.rgb.jpg/600x600bb.jpg" },
-    { filename: "Post Malone featuring Morgan Wallen.png", ytId: "11T6kF66dKY", hoverImg: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/84/df/b9/84dfb96b-27c8-4d40-4780-b65ff22790e4/24UMGIM50612.rgb.jpg/600x600bb.jpg" },
-    { filename: "Soda Pop.png", ytId: "hAyPTJFgFEs", hoverImg: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e1/15/42/e1154273-8ecd-5702-e6e6-597f28001681/25UMGIM82363.rgb.jpg/600x600bb.jpg" }
+    { filename: "-30 for 30--SZA and Kendrick Lamar.png", ytId: "OSYMcQNxfSI", audio: "-30 for 30--SZA and Kendrick Lamar.mp3" },
+    { filename: "-A Bar Song (Tipsy)--Shaboozey.png", ytId: "t7bQwwqW-Hc", audio: "-A Bar Song (Tipsy)--Shaboozey.mp3" },
+    { filename: "-APT.--Rosé and Bruno Mars.png", ytId: "ekr2nIex040", audio: "-APT.--Rosé and Bruno Mars.mp3" },
+    { filename: "-BMF--SZA.png", ytId: "8zV8aBRb8V8", audio: "-BMF--SZA.mp3" },
+    { filename: "-Bed Chem--Sabrina Carpenter.png", ytId: "x8VkB8ap_FQ", audio: "-Bed Chem--Sabrina Carpenter.mp3" },
+    { filename: "-Birds of a Feather--Billie Eilish.png", ytId: "d5gf9dXbPi0", audio: "-Birds of a Feather--Billie Eilish.mp3" },
+    { filename: "-DTMF--Bad Bunny.png", ytId: "PGe4PUAaFBY", audio: "-DTMF--Bad Bunny.mp3" },
+    { filename: "-Denial Is a River--Doechii.png", ytId: "EQ4HuIl_w94", audio: "-Denial Is a River--Doechii.mp3" },
+    { filename: "-Die with a Smile--Lady Gaga and Bruno Mars.png", ytId: "kPa7bsKwL-c", audio: "-Die with a Smile--Lady Gaga and Bruno Mars.mp3" },
+    { filename: "-Eoo--Bad Bunny.png", ytId: "rltG2qA_RnA", audio: "-Eoo--Bad Bunny.mp3" },
+    { filename: "-Espresso--Sabrina Carpenter.png", ytId: "eVli-tstM5E", audio: "-Espresso--Sabrina Carpenter.mp3" },
+    { filename: "-Golden--Huntrix- Ejae, Audrey Nuna and Rei Ami.png", ytId: "yebNIHKAC4A", audio: "-Golden--Huntrix- Ejae, Audrey Nuna and Rei Ami.mp3" },
+    { filename: "-Hard Fought Hallelujah--Brandon Lake and Jelly Roll.png", ytId: "KcIMnHf3HyM", audio: "-Hard Fought Hallelujah--Brandon Lake and Jelly Roll.mp3" },
+    { 
+        filename: "-I had some help--Post Malone featuring Morgan Wallen.png", 
+        ytId: "11T6kF66dKY", 
+        audio: "-I had some help--Post Malone featuring Morgan Wallen.png.mp3", 
+        title: "I Had Some Help", 
+        artist: "Post Malone featuring Morgan Wallen" 
+    },
+    { filename: "-I'm Gonna Love You--Cody Johnson and Carrie Underwood.png", ytId: "KZcfLVkaWiM", audio: "-I'm Gonna Love You--Cody Johnson and Carrie Underwood.mp3" },
+    { filename: "-Lose Control--Teddy Swims.png", ytId: "GZ3zL7kT6_c", audio: "-Lose Control--Teddy Swims.mp3" },
+    { filename: "-Luther--Kendrick Lamar and SZA .png", ytId: "l0wJqJT3gh8", audio: "-Luther--Kendrick Lamar and SZA .mp3" },
+    { filename: "-Manchild--Sabrina Carpenter.png", ytId: "GTLdJ-CM7TQ", audio: "-Manchild--Sabrina Carpenter.mp3" },
+    { filename: "-Mutt--Leon Thomas.png", ytId: "f8X8v8F4qPI", audio: "-Mutt--Leon Thomas.mp3" },
+    { filename: "-Nokia--Drake.png", ytId: "YAaIgrWtRYk", audio: "-Nokia--Drake.mp3" },
+    { filename: "-Not Like Us--Kendrick Lamar.png", ytId: "T6eK-2OQtew", audio: "-Not Like Us--Kendrick Lamar.mp3" },
+    { filename: "-Ordinary--Alex Warren.png", ytId: "pceyEOt3zC0", audio: "-Ordinary--Alex Warren.mp3" },
+    { filename: "-Please Please Please--Sabrina Carpenter.png", ytId: "Pz4L3HML6l8", audio: "-Please Please Please--Sabrina Carpenter.mp3" },
+    { 
+        filename: "-Saja boys --Soda Pop.mp3.png", 
+        ytId: "hAyPTJFgFEs", 
+        audio: "-Saja boys--Soda Pop.mp3", 
+        artist: "Saja Boys", 
+        title: "Soda Pop" 
+    },
+    { filename: "-Somebody Loves Me--PartyNextDoor.png", ytId: "ZYouVfCThXU", audio: "-Somebody Loves Me--PartyNextDoor.mp3" },
+    { filename: "-Sports Car--Tate McRae.png", ytId: "s8kf-2_hSGk", audio: "-Sports Car--Tate McRae.mp3" },
+    { filename: "-Squabble Up--Kendrick Lamar.png", ytId: "4_-ZYEnYKgo", audio: "-Squabble Up--Kendrick Lamar.mp3" },
+    { filename: "-Stargazing--Myles Smith.png", ytId: "slKG0VL9Bis", audio: "-Stargazing--Myles Smith.mp3" },
+    { filename: "-TV Off--Kendrick Lamar featuring Lefty Gunplay.png", ytId: "8_e4lHJaBvg", audio: "-TV Off--Kendrick Lamar featuring Lefty Gunplay.mp3" },
+    { filename: "-Timeless--The Weeknd and Playboi Carti.png", ytId: "16jA-6hiSUo", audio: "-Timeless--The Weeknd and Playboi Carti.mp3" },
+    { filename: "-What It Sounds Like--Huntrix- Ejae, Audrey Nuna and Rei Ami.png", ytId: "LK0jCxxgcno", audio: "-What It Sounds Like--Huntrix- Ejae, Audrey Nuna and Rei Ami.mp3" },
+    { filename: "-Wildflower--Billie Eilish.png", ytId: "l08Zw-RY__Q", audio: "-Wildflower--Billie Eilish.mp3" }
 ];
 
 // Parse metadata from filename
 function parseTrack(item, index) {
-    let raw = item.filename.replace('.png', '');
-    let title = "Unknown Title";
-    let artist = "Unknown Artist";
+    let raw = item.filename.replace('.png', '').replace('.mp3', '');
+    let title = item.title;
+    let artist = item.artist;
 
-    if (raw.startsWith('-')) {
-        raw = raw.substring(1); // remove leading hyphen
+    if (!title || !artist) {
+        if (raw.startsWith('-')) raw = raw.substring(1);
+        const parts = raw.split('--');
+        if (parts.length > 1) {
+            title = title || parts[0].trim();
+            artist = artist || parts[1].trim();
+        } else {
+            title = title || raw;
+        }
     }
+    
+    title = title || "Unknown Title";
+    artist = artist || "Unknown Artist";
 
-    const parts = raw.split('--');
-    if (parts.length > 1) {
-        title = parts[0].trim();
-        artist = parts[1].trim();
-    } else {
-        // Fallback for names without '--'
-        title = raw;
-    }
+    const imageFile = item.filename.toLowerCase().endsWith('.png') 
+        ? item.filename 
+        : item.filename.replace('.mp3', '.png');
 
     return {
         id: index + 1,
         title: title,
         artist: artist,
-        image: `./assets/images/${encodeURIComponent(item.filename)}`,
-        hoverImg: item.hoverImg || "",
-        youtubeId: item.ytId || "dQw4w9WgXcQ", // fallback rickroll if no ID
-        lyrics: `"${title}" — A visual interpretation of the soundscape.` // mock lyrics
+        image: `./assets/images/${encodeURIComponent(imageFile)}`,
+        audio: `./assets/audio/${encodeURIComponent(item.audio)}`,
+        youtubeId: item.ytId || "dQw4w9WgXcQ",
+        lyrics: `"${title}" — A visual interpretation of the soundscape.`
     };
 }
 
@@ -73,58 +88,199 @@ document.addEventListener('DOMContentLoaded', () => {
     const modal = document.getElementById('playerModal');
     const closeBtn = document.getElementById('closeModal');
 
-    // Modal Elements
+    // Canvas & Audio Setup
+    const canvas = document.createElement('canvas');
+    canvas.id = 'posterCanvas';
+    const visualLeft = document.querySelector('.modal-left');
     const mPoster = document.getElementById('modalPoster');
+
+    mPoster.style.display = 'none';
+    visualLeft.appendChild(canvas);
+
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const analyser = audioCtx.createAnalyser();
+    const audioEl = new Audio();
+    // REMOVED crossOrigin = "anonymous" to avoid CORS issues on local files
+    const source = audioCtx.createMediaElementSource(audioEl);
+    const gainNode = audioCtx.createGain();
+    gainNode.gain.value = 0; 
+
+    source.connect(analyser);
+    analyser.connect(gainNode);
+    gainNode.connect(audioCtx.destination);
+    
+    analyser.fftSize = 256;
+    analyser.smoothingTimeConstant = 0.5; // Faster reaction
+    const dataArray = new Uint8Array(analyser.frequencyBinCount);
+
+    let segments = [];
+    let imgObj = new Image();
+    let animationId;
+    let mousePos = { x: -1, y: -1 };
+
+    window.addEventListener('mousemove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        mousePos.x = (e.clientX - rect.left) / rect.width;
+        mousePos.y = (e.clientY - rect.top) / rect.height;
+    });
+
+    // Ensure AudioContext starts on interaction
+    document.body.addEventListener('click', () => {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+    }, { once: true });
+
+    // Analyze image brightness to create segments (Shadows vs Highlights)
+    function initLumaSegments() {
+        const tempCanvas = document.createElement('canvas');
+        const tctx = tempCanvas.getContext('2d');
+        tempCanvas.width = 100; // Low res scan
+        tempCanvas.height = 100;
+        tctx.drawImage(imgObj, 0, 0, 100, 100);
+        const data = tctx.getImageData(0, 0, 100, 100).data;
+
+        segments = [];
+        const step = 4; // Sample every 4 pixels for performance
+        const scaleX = canvas.width / 100;
+        const scaleY = canvas.height / 100;
+
+        for (let y = 0; y < 100; y += step) {
+            for (let x = 0; x < 100; x += step) {
+                const i = (y * 100 + x) * 4;
+                const r = data[i], g = data[i+1], b = data[i+2];
+                const luma = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+
+                segments.push({
+                    x: x * scaleX,
+                    y: y * scaleY,
+                    originX: x * scaleX,
+                    originY: y * scaleY,
+                    w: step * scaleX,
+                    h: step * scaleY,
+                    luma: luma, // 0 = dark, 1 = light
+                    vx: 0,
+                    vy: 0,
+                    phase: Math.random() * Math.PI * 2
+                });
+            }
+        }
+    }
+
+    function animate() {
+        analyser.getByteFrequencyData(dataArray);
+
+        let low = 0; 
+        for (let i = 0; i < 8; i++) low += dataArray[i];
+        low /= 8;
+
+        let high = 0; 
+        for (let i = 20; i < 60; i++) high += dataArray[i];
+        high /= 40;
+
+        // DEBUG LOG: Let's see if we get actual data
+        if (Date.now() % 1000 < 20) {
+            console.log(`Audio Analysis - Bass: ${low.toFixed(2)}, Treble: ${high.toFixed(2)}`);
+        }
+
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // EXTRA BOOST for visibility
+        const bassFactor = (low / 255) * 1.5;
+        const trebleFactor = (high / 255) * 1.5;
+
+        segments.forEach(s => {
+            s.vx += (s.originX - s.x) * 0.1;
+            s.vy += (s.originY - s.y) * 0.1;
+
+            const reaction = s.luma > 0.5 ? trebleFactor * 60 : bassFactor * 100;
+            const wave = Math.sin(Date.now() * 0.003 + s.phase) * (bassFactor * 20);
+            
+            s.vx += (Math.random() - 0.5) * reaction;
+            s.vy += (Math.random() - 0.5) * reaction + wave;
+
+            s.vx *= 0.8;
+            s.vy *= 0.8;
+            s.x += s.vx;
+            s.y += s.vy;
+
+            ctx.drawImage(imgObj, s.originX, s.originY, s.w, s.h, s.x, s.y, s.w, s.h);
+        });
+
+        if (bassFactor > 0.3) {
+            ctx.globalAlpha = 0.3;
+            ctx.globalCompositeOperation = 'lighter';
+            ctx.drawImage(canvas, -4, -4, canvas.width+8, canvas.height+8);
+            ctx.globalCompositeOperation = 'source-over';
+            ctx.globalAlpha = 1.0;
+        }
+
+        animationId = requestAnimationFrame(animate);
+    }
+
+    // Modal Elements
     const mRank = document.getElementById('modalRank');
     const mTitle = document.getElementById('modalTitle');
     const mArtist = document.getElementById('modalArtist');
     const mLyrics = document.getElementById('modalLyrics');
     const mIframe = document.getElementById('youtubeIframe');
 
-    // Render Grid
     parsedTracks.forEach(track => {
         const item = document.createElement('div');
         item.className = 'grid-item';
-
         item.innerHTML = `
             <img src="${track.image}" class="poster-img" alt="${track.title}" loading="lazy">
-            <img src="${track.hoverImg || track.image}" class="hover-img" alt="${track.title} Cover">
             <span class="item-rank">#${String(track.id).padStart(2, '0')}</span>
             <div class="item-overlay">
                 <h3 class="item-title">${track.title}</h3>
                 <p class="item-artist">${track.artist}</p>
             </div>
         `;
-
         item.addEventListener('click', () => openModal(track));
         grid.appendChild(item);
     });
 
-    // Modal Logic
     function openModal(track) {
-        mPoster.src = track.image;
         mRank.textContent = `#${String(track.id).padStart(2, '0')}`;
         mTitle.textContent = track.title;
         mArtist.textContent = track.artist;
         mLyrics.textContent = track.lyrics;
-        mIframe.src = `https://www.youtube.com/embed/${track.youtubeId}?autoplay=1`;
+
+        imgObj.onload = () => {
+            console.log("Image Loaded: " + track.image);
+            canvas.width = imgObj.width;
+            canvas.height = imgObj.height;
+            initLumaSegments();
+            
+            if (track.audio) {
+                console.log("Playing local audio for analysis: " + track.audio);
+                audioEl.src = track.audio;
+                audioEl.load(); // Refresh state
+                audioEl.muted = false;
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                audioEl.play().catch(e => console.error("Audio Playback Error: ", e));
+            }
+            
+            cancelAnimationFrame(animationId);
+            animate();
+        };
+        imgObj.onerror = () => console.error("Failed to load image: " + track.image);
+        imgObj.src = track.image;
+
+        // Unmute YouTube (mute=0) as requested
+        mIframe.src = `https://www.youtube.com/embed/${track.youtubeId}?autoplay=1&mute=0&controls=0&modestbranding=1`;
 
         modal.showModal();
-        document.body.style.overflow = 'hidden'; // prevent background scrolling
+        document.body.style.overflow = 'hidden';
     }
 
     function closeModal() {
         modal.close();
-        mIframe.src = ''; // stop video
+        audioEl.pause();
+        mIframe.src = '';
+        cancelAnimationFrame(animationId);
         document.body.style.overflow = '';
     }
 
     closeBtn.addEventListener('click', closeModal);
-
-    // Close on backdrop click
-    modal.addEventListener('click', (e) => {
-        if (e.target === modal) {
-            closeModal();
-        }
-    });
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
 });

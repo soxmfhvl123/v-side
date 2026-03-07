@@ -276,10 +276,12 @@ body {
     position: relative;
 }
 
-.modal-left img {
+.modal-left img,
+#posterCanvas {
     max-height: 80vh;
     max-width: 100%;
     box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+    display: block;
 }
 
 .modal-rank {
